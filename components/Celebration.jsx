@@ -1,185 +1,241 @@
 
-import { useEffect, useRef } from 'react'
+"use client";
 
-export default function WinterAnimation({ duration = 12000 }) {
-  const canvasRef = useRef(null)
+import { useEffect, useRef } from "react";
+
+export default function WinterAnimation() {
+  const canvasRef = useRef(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    const ctx = canvas?.getContext('2d')
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
 
-    if (!ctx) return
+    if (!canvas || !ctx) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
     }
 
-    let snowflakes = []
-    let frameId
-    let running = true
+    let width = 0;
+    let height = 0;
+    let snowflakes = [];
+    let sparkles = [];
+    let wind = 0;
+    let frameId;
+    let isRunning = false;
 
-    const startTime = performance.now()
-    const snowCount = 40
+    const SNOW_COUNT = 40;
+    const SPARKLE_COUNT = 15;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      canvas.width = window.innerWidth * dpr
-      canvas.height = window.innerHeight * dpr
+      width = window.innerWidth;
+      height = window.innerHeight;
 
-      canvas.style.width = `${window.innerWidth}px`
-      canvas.style.height = `${window.innerHeight}px`
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      createSnow();
+      createSparkles();
     }
 
-    function createSnowflake(randomY = true) {
-      return {
-        x: Math.random() * window.innerWidth,
-        y: randomY ? Math.random() * window.innerHeight : -20,
-        size: 5 + Math.random() * 10,
-        speed: 0.7 + Math.random() * 2,
-        wind: (Math.random() - 0.5) * 1.2,
-        opacity: 0.5 + Math.random() * 0.5,
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.025,
-        swing: Math.random() * Math.PI * 2,
-        swingSpeed: 0.01 + Math.random() * 0.02
+    function createSnow() {
+      snowflakes = [];
+
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        snowflakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: 0.7 + Math.random() * 3,
+          speed: 0.25 + Math.random() * 0.8,
+          drift: Math.random() * 0.8 - 0.4,
+          opacity: 0.25 + Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          rotation: Math.random() * Math.PI,
+          rotationSpeed: (Math.random() - 0.5) * 0.015,
+        });
       }
     }
 
-    function initializeSnow() {
-      snowflakes = []
+    function createSparkles() {
+      sparkles = [];
 
-      for (let i = 0; i < snowCount; i++) {
-        snowflakes.push(createSnowflake())
+      for (let i = 0; i < SPARKLE_COUNT; i++) {
+        sparkles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: 0.5 + Math.random() * 1.5,
+          opacity: Math.random(),
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.01 + Math.random() * 0.025,
+        });
       }
     }
 
-    // Draw realistic six-armed snowflake
-    function drawSnowflake(snow) {
-      ctx.save()
+    function drawSnowflake(x, y, radius, rotation, opacity) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
 
-      ctx.translate(snow.x, snow.y)
-      ctx.rotate(snow.rotation)
+      ctx.globalAlpha = opacity;
+      ctx.strokeStyle = "#EAF7FF";
+      ctx.lineWidth = Math.max(0.5, radius * 0.25);
+      ctx.lineCap = "round";
 
-      ctx.globalAlpha = snow.opacity
-      ctx.strokeStyle = '#FFFFFF'
-      ctx.lineWidth = 1.3
-      ctx.lineCap = 'round'
-      ctx.lineJoin = 'round'
-
-      const size = snow.size
-
-      // Six main branches
       for (let i = 0; i < 6; i++) {
-        const angle = (Math.PI * 2 * i) / 6
+        ctx.rotate(Math.PI / 3);
 
-        const x = Math.cos(angle) * size
-        const y = Math.sin(angle) * size
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -radius * 2.2);
 
-        ctx.beginPath()
-        ctx.moveTo(0, 0)
-        ctx.lineTo(x, y)
-        ctx.stroke()
+        ctx.moveTo(0, -radius * 1.1);
+        ctx.lineTo(-radius * 0.65, -radius * 1.7);
 
-        // Small branches on both sides
-        const branchStart = size * 0.48
-        const branchLength = size * 0.32
+        ctx.moveTo(0, -radius * 1.1);
+        ctx.lineTo(radius * 0.65, -radius * 1.7);
 
-        for (const direction of [-1, 1]) {
-          const bx = Math.cos(angle) * branchStart
-          const by = Math.sin(angle) * branchStart
-
-          const branchAngle = angle + direction * Math.PI / 3
-
-          ctx.beginPath()
-          ctx.moveTo(bx, by)
-          ctx.lineTo(
-            bx + Math.cos(branchAngle) * branchLength,
-            by + Math.sin(branchAngle) * branchLength
-          )
-          ctx.stroke()
-        }
+        ctx.stroke();
       }
 
-      // Small center
-      ctx.beginPath()
-      ctx.arc(0, 0, 1, 0, Math.PI * 2)
-      ctx.fillStyle = '#FFFFFF'
-      ctx.fill()
-
-      ctx.restore()
+      ctx.restore();
     }
 
-    function animate(now) {
-      if (!running) return
+    function drawSnow(time) {
+      wind = Math.sin(time * 0.0003) * 0.8;
 
-      ctx.clearRect(
-        0,
-        0,
-        window.innerWidth,
-        window.innerHeight
-      )
+      snowflakes.forEach((s) => {
+        s.y += s.speed;
 
-      snowflakes.forEach(snow => {
-        snow.swing += snow.swingSpeed
+        s.x +=
+          s.drift +
+          wind +
+          Math.sin(time * 0.001 + s.phase) * 0.4;
 
-        snow.x += snow.wind + Math.sin(snow.swing) * 0.6
-        snow.y += snow.speed
+        s.rotation += s.rotationSpeed;
 
-        snow.rotation += snow.rotationSpeed
-
-        if (snow.y > window.innerHeight + 20) {
-          Object.assign(snow, createSnowflake(false))
+        if (s.y > height + 15) {
+          s.y = -15;
+          s.x = Math.random() * width;
         }
 
-        if (snow.x > window.innerWidth + 20) {
-          snow.x = -20
+        if (s.x > width + 15) s.x = -15;
+        if (s.x < -15) s.x = width + 15;
+
+        if (s.radius > 2.3) {
+          drawSnowflake(
+            s.x,
+            s.y,
+            s.radius,
+            s.rotation,
+            s.opacity
+          );
+        } else {
+          ctx.globalAlpha = s.opacity;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = "#BDE8FF";
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
         }
+      });
+    }
 
-        if (snow.x < -20) {
-          snow.x = window.innerWidth + 20
-        }
+    function drawSparkles() {
+      sparkles.forEach((s) => {
+        s.phase += s.speed;
 
-        drawSnowflake(snow)
-      })
+        const opacity = (Math.sin(s.phase) + 1) / 2;
 
-      if (now - startTime >= duration) {
-        running = false
-        window.removeEventListener('resize', resize)
-        return
+        ctx.globalAlpha = opacity * 0.7;
+        ctx.fillStyle = "#DDF5FF";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#B9E8FF";
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function animate(time) {
+      if (!isRunning) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      drawSnow(time);
+      drawSparkles();
+
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      frameId = requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+      if (isRunning || document.hidden) return;
+
+      isRunning = true;
+      frameId = requestAnimationFrame(animate);
+    }
+
+    function stopAnimation() {
+      isRunning = false;
+      cancelAnimationFrame(frameId);
+    }
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        stopAnimation();
+      } else {
+        startAnimation();
       }
-
-      frameId = requestAnimationFrame(animate)
     }
 
-    resize()
-    initializeSnow()
+    resize();
 
-    window.addEventListener('resize', resize)
+    window.addEventListener("resize", resize);
 
-    frameId = requestAnimationFrame(animate)
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    startAnimation();
 
     return () => {
-      running = false
-      cancelAnimationFrame(frameId)
-      window.removeEventListener('resize', resize)
-    }
-  }, [duration])
+      stopAnimation();
+
+      window.removeEventListener("resize", resize);
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+    };
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
+      id="winterCanvas"
       aria-hidden="true"
       style={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: 9999
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        zIndex: 9999,
       }}
     />
-  )
+  );
 }
