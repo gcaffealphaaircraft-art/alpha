@@ -159,3 +159,10 @@
   .pumpkin-o { width: 84px; height: 84px; }
   .mro-divider { height: 90px; margin-top: 0; }
 }
+.pumpkin-o img {
+  width: 75%;
+  height: auto;
+  display: block;
+  border-radius: 100%;
+  background: #041630 !important;
+}

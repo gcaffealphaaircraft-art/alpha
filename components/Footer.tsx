@@ -113,16 +113,16 @@ export default function Footer() {
     <footer className="site-footer">
       {/* Background decorations */}
       <div className="footer-background-art" aria-hidden="true">
-        {/* <Image
-          src="/halloween/web 1.png"
+         {/* <Image
+          src="/fo3.png"
           alt=""
           width={260}
           height={260}
           className="footer-web footer-web-left"
-        /> */}
+        />  */}
 
-        {/* <Image
-          src="/halloween/web 2.png"
+         <Image
+          src="/fo3.png"
           alt=""
           width={260}
           height={260}
@@ -130,24 +130,24 @@ export default function Footer() {
         />
 
         <Image
-          src="/halloween/web 2.png"
+          src="/fo3.png"
           alt=""
           width={150}
           height={220}
           className="footer-ghost footer-ghost-one"
-        /> */}
+        /> 
 
         
 
         
 
-        {/* <Image
-          src="/halloween/Mob 1.png"
+         {/* <Image
+          src="/fo3.png"
           alt=""
           width={150}
           height={220}
           className="footer-ghost footer-ghost-four"
-        /> */}
+        />  */}
       </div>
 
       <div className="footer-shell">
@@ -247,24 +247,24 @@ export default function Footer() {
             </a>
           </p>
 
-          {/* <Image
-            src="/halloween/web 4.png"
+           <Image
+            src="/fo2.png"
             alt=""
             width={850}
             height={150}
             className="footer-graveyard"
-          /> */}
+          /> 
         </div>
 
         {/* Hanging spider */}
         <div className="footer-hanging-spider" aria-hidden="true">
           <span className="footer-spider-thread" />
-          {/* <Image
-            src="/halloween/web 3.png"
+           <Image
+            src="/fo1.png"
             alt=""
             width={120}
             height={150}
-          /> */}
+          /> 
         </div>
       </div>
     </footer>

@@ -35308,14 +35308,14 @@ padding-left:10px;
 
 .footer-web-right {
   width: 100px;
-  right: 40px;
+  right: 0px;
   bottom: 250px;
   transform: rotate(360deg);
 }
 
 .footer-ghost-one {
   width: 115px;
-  left: 3%;
+  left: 0%;
   top: 43%;
 }
 
@@ -35339,7 +35339,7 @@ padding-left:10px;
 
 .footer-shell {
   position: relative;
-  width: 90%;
+  width: 85%;
   max-width: 1450px;
   margin: 0 auto;
   background: var(--footer-card);
@@ -35658,8 +35658,8 @@ p.what-if-main-text{
   /* Hanging spider */
   @media screen and (max-width: 600px){.footer-hanging-spider {
     position: absolute;
-    top: 32%;
-    margin-left: -7%;
+    top: 31%;
+    margin-left: -10%;
     width: 85px;
     display: flex;
     flex-direction: column;
@@ -35798,4 +35798,54 @@ p.what-if-main-text{
   flex: 0 0 auto;
   margin-top: 1px;
   color: #e54b32;
+}
+/* ======================================
+   WINTER LANDSCAPE - FULL IMAGE DISPLAY
+====================================== */
+
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-winter-landscape {
+  display: block !important;
+  position: absolute !important;
+
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+
+  width: 100% !important;
+  height: 300px !important;
+
+  z-index: 3 !important;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-winter-landscape img {
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: cover !important;
+  
+}
+
+/* Keep hero content visible */
+
+.hero-content,
+.hero-topbar {
+  position: relative;
+  z-index: 4;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .hero-winter-landscape {
+    height: 130px !important;
+  }
 }
