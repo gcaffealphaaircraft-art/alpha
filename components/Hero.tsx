@@ -351,7 +351,7 @@ export default function Hero() {
 
       <Image
         ref={pumpkins}
-        src="/hanging-pumpkin.png"
+        src="/Alpha-ornaments-hero-updated.png"
         width={960}
         height={1704}
         sizes="(max-width: 767px) 90px, 230px"

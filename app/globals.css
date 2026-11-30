@@ -35639,7 +35639,17 @@ p.what-if-main-text{
   }
 
   .footer-hanging-spider {
-    display: none;
+      .footer-hanging-spider {
+    position: absolute;
+    top: 0 !IMPORTANT;
+    right: 0% !important;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4;
+    pointer-events: none;
+}
   }
 }
 
@@ -35658,8 +35668,8 @@ p.what-if-main-text{
   /* Hanging spider */
   @media screen and (max-width: 600px){.footer-hanging-spider {
     position: absolute;
-    top: 31%;
-    margin-left: -10%;
+    top: -2%;
+    margin-left: 25%;
     width: 85px;
     display: flex;
     flex-direction: column;
@@ -35849,3 +35859,28 @@ p.what-if-main-text{
     height: 130px !important;
   }
 }
+@media screen and (max-width: 768px) {.WhoWeAre_graveyard__voKLL {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(160px, 18vw, 340px);
+    object-fit: fill !important;
+    object-position: top center;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+}
+.WhoWeAre_hero-button__UPxdl {
+    display: inline !important;
+    /* align-items: center; */
+    gap: 12px;
+    padding: 18px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    color: #fff;
+    background: #c04e2c;
+    transition: background 0.25s ease, transform 0.25s ease;
+}}

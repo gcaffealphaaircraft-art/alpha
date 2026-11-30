@@ -149,6 +149,7 @@
   .mro-letters { justify-content: center; }
   .hero-right { max-width: 100%; justify-self: stretch; padding-left: 0; }
   .bats { width: 480px; max-height: 180px; }
+  
 }
 @media (max-width: 640px) {
   .mro-hero { padding-top: 100px; }
