@@ -59,15 +59,23 @@ export default function WhoWeAre() {
           "-=0.5"
         )
         .from(
-          [q("hero-copy"), q("hero-button")],
+          q("hero-copy"),
           {
             x: 60,
             opacity: 0,
             duration: 1,
-            stagger: 0.15,
             ease: "power4.out",
           },
           "-=0.9"
+        )
+        .from(
+          q("hero-button"),
+          {
+            opacity: 0,
+            duration: 1,
+            ease: "power4.out",
+          },
+          "-=0.75"
         )
         .from(
           q("graveyard"),

@@ -35871,16 +35871,4 @@ p.what-if-main-text{
     pointer-events: none;
     z-index: 1;
 }
-.WhoWeAre_hero-button__UPxdl {
-    display: inline !important;
-    /* align-items: center; */
-    gap: 12px;
-    padding: 18px 28px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-decoration: none;
-    color: #fff;
-    background: #c04e2c;
-    transition: background 0.25s ease, transform 0.25s ease;
-}}
+}
