@@ -22366,7 +22366,10 @@ textarea {
 .contact-form-right {
   display: flex;
 
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 20px;
 
   padding:
     53px
@@ -22378,6 +22381,27 @@ textarea {
 
 .contact-form-right form {
   width: 100%;
+}
+
+.contact-holiday-notice {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(8,116,71,.18);
+  border-left: 4px solid #087447;
+  border-radius: 10px;
+  background: #fff;
+  color: #233746;
+}
+
+.contact-holiday-notice h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.contact-holiday-notice p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 /* =========================================================
@@ -22662,6 +22686,10 @@ span.contact-plane-icon {
   box-shadow:
     0 7px 16px
     rgba(8,116,71,.22);
+}
+
+.contact-success-message {
+  margin-top: 14px;
 }
 
 .contact-button-icon {

@@ -37,7 +37,7 @@ const ACKNOWLEDGEMENT_TEXT = [
 "Team Alpha Aircraft Systems",
 ].join("\n");
 const ACKNOWLEDGEMENT_HTML = `
-  <p>Thank you for contacting<strong>Alpha Aircraft Systems.</strong>.</p>
+  <p>Thank you for contacting<strong> Alpha Aircraft Systems.</strong>.</p>
   <p>We have received your inquiry. Our office is closed for the holidays and will reopen on 4th January 2027. We will respond within the first week of our return.</p>
 <p>Merry Christmas and Happy Holidays!</p>
   <p>Best regards,</p>
