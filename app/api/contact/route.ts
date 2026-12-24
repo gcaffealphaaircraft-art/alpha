@@ -8,13 +8,18 @@ const CC_RECIPIENTS = [
   "gcaffe.shashank@gmail.com",
 ];
 const ACKNOWLEDGEMENT_TEXT = [
-  "Thank you for contacting Alpha Aircraft Systems.",
-  "",
-  "We've received your inquiry and a member of our team will be in touch soon.",
-  "",
-  "Best regards,",
-  "Team",
-  "Alpha Aircraft Systems",
+  // "Thank you for contacting Alpha Aircraft Systems.",
+  // "",
+  // "We've received your inquiry and a member of our team will be in touch soon.",
+  // "",
+  // "Best regards,",
+  // "Team",
+  // "Alpha Aircraft Systems",
+"Thank you for contacting Alpha Aircraft Systems.",
+"We have received your inquiry. Our office is closed for the holidays and will reopen on 4th January 2027. We will respond within the first week of our return.",
+"Merry Christmas and Happy Holidays!",
+"Best regards,",
+"Team Alpha Aircraft Systems",
 ].join("\n");
 const ACKNOWLEDGEMENT_HTML = `
   <p>Thank you for contacting <strong> Alpha Aircraft Systems</strong>.</p>
