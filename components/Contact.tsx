@@ -518,7 +518,7 @@ export default function ContactPage() {
 
                 {submissionStatus === "success" && (
                   <p className="contact-success-message" role="status">
-                    Thank you for connecting. Check inbox.
+                    Thank you for getting in touch. One of our experts will connect with you soon.
                   </p>
                 )}
 
