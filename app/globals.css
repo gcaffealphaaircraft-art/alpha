@@ -22387,7 +22387,7 @@ textarea {
   width: 100%;
   padding: 16px 18px;
   border: 1px solid rgba(8,116,71,.18);
-  border-left: 4px solid #087447;
+  border-left: 4px solid rgb(8, 31, 59);
   border-radius: 10px;
   background: #fff;
   color: #233746;
