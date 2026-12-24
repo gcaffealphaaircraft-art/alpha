@@ -57,7 +57,7 @@ export default function HomePopup() {
         </button>
 
         <Image
-          src="/Alpha_Holiday_2026.webp"
+          src="/Alpha_Holiday_20261.webp"
           alt="Alpha Aircraft Systems at MEBAA Show 2026 in Dubai, December 8–10"
           width={1080}
           height={1440}
