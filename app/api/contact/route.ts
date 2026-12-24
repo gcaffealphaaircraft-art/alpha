@@ -15,6 +15,21 @@ const ACKNOWLEDGEMENT_TEXT = [
   // "Best regards,",
   // "Team",
   // "Alpha Aircraft Systems",
+// "Thank you for contacting Alpha Aircraft Systems.",
+// "We have received your inquiry. Our office is closed for the holidays and will reopen on 4th January 2027. We will respond within the first week of our return.",
+// "Merry Christmas and Happy Holidays!",
+// "Best regards,",
+// "Team Alpha Aircraft Systems",
+// ].join("\n");
+// const ACKNOWLEDGEMENT_HTML = `
+//   <p>Thank you for contacting <strong> Alpha Aircraft Systems</strong>.</p>
+//   <p>We've received your inquiry and a member of our team will be in touch soon.</p>
+// <p>Best regards</p>
+// <p>Team</p>
+// <p>Alpha Aircraft Systems</p>
+//   `;
+// const ACKNOWLEDGEMENT_SUBJECT = "We received your message - Alpha Aircraft Systems";
+// const CONTACT_SUBJECT = "Query from Alpha Aircraft Systems Site";
 "Thank you for contacting Alpha Aircraft Systems.",
 "We have received your inquiry. Our office is closed for the holidays and will reopen on 4th January 2027. We will respond within the first week of our return.",
 "Merry Christmas and Happy Holidays!",
@@ -22,15 +37,14 @@ const ACKNOWLEDGEMENT_TEXT = [
 "Team Alpha Aircraft Systems",
 ].join("\n");
 const ACKNOWLEDGEMENT_HTML = `
-  <p>Thank you for contacting <strong> Alpha Aircraft Systems</strong>.</p>
-  <p>We've received your inquiry and a member of our team will be in touch soon.</p>
-<p>Best regards</p>
-<p>Team</p>
+  <p>Thank you for contacting<strong>Alpha Aircraft Systems.</strong>.</p>
+  <p>We have received your inquiry. Our office is closed for the holidays and will reopen on 4th January 2027. We will respond within the first week of our return.</p>
+<p>Merry Christmas and Happy Holidays!</p>
+  <p>Best regards,</p>
 <p>Alpha Aircraft Systems</p>
   `;
 const ACKNOWLEDGEMENT_SUBJECT = "We received your message - Alpha Aircraft Systems";
 const CONTACT_SUBJECT = "Query from Alpha Aircraft Systems Site";
-
 type ContactSubmission = {
   name: string;
   email: string;
