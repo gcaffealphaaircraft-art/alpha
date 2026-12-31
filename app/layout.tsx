@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Alpha Aircraft Systems, APU Overhauling Expert for aircraft APU repair, maintenance, fuel systems, hydraulic, plasma spray and professional welding",
   description:
-    "Strategic design partner to bold digital brands.",
+    "Alpha Aircraft Systems provides aircraft APU repair and overhauling, fuel and hydraulic systems services, plasma spray, and professional welding.",
   icons: {
     icon: "/logo.webp",
     shortcut: "/logo.webp",
