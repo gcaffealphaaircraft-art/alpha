@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Alpha Aircraft Systems, APU Overhauling Expert for aircraft APU repair, maintenance, fuel systems, hydraulic, plasma spray and professional welding",
   description:
     "Alpha Aircraft Systems provides aircraft APU repair and overhauling, fuel and hydraulic systems services, plasma spray, and professional welding.",
+  verification: {
+    google: "n-xugwzVs-mZc6cs9m_CUGbbWqa3EWGzya9VCFqR0TM",
+  },
   icons: {
     icon: "/logo.webp",
     shortcut: "/logo.webp",
