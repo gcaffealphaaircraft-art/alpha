@@ -356,20 +356,6 @@ export default function ContactPage() {
 
             <div className="contact-form-right">
 
-              <aside className="contact-holiday-notice" aria-label="Holiday notice">
-                <h3>Holiday Notice</h3>
-                <p>
-                  We are taking a short holiday break and will reopen on{" "}
-                  <strong>4th January 2027</strong>.
-                </p>
-                <p>
-                  All inquiries received during this period will be addressed during our first week back.
-                </p>
-                <p>
-                  <strong>Wishing you a Merry Christmas and a Happy Holiday Season!</strong>
-                </p>
-              </aside>
-
               <form
                 onSubmit={handleSubmit}
                 onChange={() => {

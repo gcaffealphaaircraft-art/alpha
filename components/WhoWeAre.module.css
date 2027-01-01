@@ -33,20 +33,6 @@
   z-index: 0;
 }
 
-/* Graveyard: full width, but crop the big empty solid area */
-.graveyard {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: clamp(160px, 18vw, 340px);
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  pointer-events: none;
-  z-index: 1;
-}
-
 /* ---------- layout: more room for the text ---------- */
 .hero-container {
   position: relative;

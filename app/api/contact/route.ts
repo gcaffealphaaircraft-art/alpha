@@ -8,37 +8,11 @@ const CC_RECIPIENTS = [
   "gcaffe.shashank@gmail.com",
 ];
 const ACKNOWLEDGEMENT_TEXT = [
-  // "Thank you for contacting Alpha Aircraft Systems.",
-  // "",
-  // "We've received your inquiry and a member of our team will be in touch soon.",
-  // "",
-  // "Best regards,",
-  // "Team",
-  // "Alpha Aircraft Systems",
-// "Thank you for contacting Alpha Aircraft Systems.",
-// "We have received your inquiry. Our office is closed for the holidays and will reopen on 4th January 2027. We will respond within the first week of our return.",
-// "Merry Christmas and Happy Holidays!",
-// "Best regards,",
-// "Team Alpha Aircraft Systems",
-// ].join("\n");
-// const ACKNOWLEDGEMENT_HTML = `
-//   <p>Thank you for contacting <strong> Alpha Aircraft Systems</strong>.</p>
-//   <p>We've received your inquiry and a member of our team will be in touch soon.</p>
-// <p>Best regards</p>
-// <p>Team</p>
-// <p>Alpha Aircraft Systems</p>
-//   `;
-// const ACKNOWLEDGEMENT_SUBJECT = "We received your message - Alpha Aircraft Systems";
-// const CONTACT_SUBJECT = "Query from Alpha Aircraft Systems Site";
   "Thank you for contacting Alpha Aircraft Systems.",
   "",
   "We have received your inquiry.",
   "",
-  "Our office is closed for the holidays and will reopen on 4th January 2027.",
-  "",
-  "We will respond within the first week of our return.",
-  "",
-  "Merry Christmas and Happy Holidays!",
+  "A member of our team will be in touch soon.",
   "",
   "Best regards,",
   "Team Alpha Aircraft Systems",
@@ -47,9 +21,7 @@ const ACKNOWLEDGEMENT_HTML = `
   <div style="font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #111;">
     <p style="margin: 0 0 16px;">Thank you for contacting <strong>Alpha Aircraft Systems</strong>.</p>
     <p style="margin: 0 0 16px;">We have received your inquiry.</p>
-    <p style="margin: 0 0 16px;">Our office is closed for the holidays and will reopen on 4th January 2027.</p>
-    <p style="margin: 0 0 16px;">We will respond within the first week of our return.</p>
-    <p style="margin: 0 0 16px;">Merry Christmas and Happy Holidays!</p>
+    <p style="margin: 0 0 16px;">A member of our team will be in touch soon.</p>
     <p style="margin: 0 0 16px;">Best regards,</p>
     <p style="margin: 0;">Team Alpha Aircraft Systems</p>
   </div>

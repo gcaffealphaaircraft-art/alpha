@@ -77,16 +77,6 @@ export default function WhoWeAre() {
           },
           "-=0.75"
         )
-        .from(
-          q("graveyard"),
-          {
-            yPercent: 40,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-          },
-          "-=1"
-        );
 
       gsap.to(q("bats"), {
         y: 10,
@@ -183,19 +173,6 @@ export default function WhoWeAre() {
           </div>
         </div>
 
-        {/* RESPONSIVE BOTTOM MOUNTAIN IMAGE */}
-
-        <div className={styles["graveyard-wrapper"]}>
-          <Image
-            src="/MRO-snow_mountain (1).png"
-            width={6124}
-            height={1592}
-            sizes="100vw"
-            alt="MRO Snow Mountain"
-            className={styles["graveyard"]}
-            priority
-          />
-        </div>
       </section>
     </main>
   );

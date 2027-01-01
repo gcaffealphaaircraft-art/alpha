@@ -22383,27 +22383,6 @@ textarea {
   width: 100%;
 }
 
-.contact-holiday-notice {
-  width: 100%;
-  padding: 16px 18px;
-  border: 1px solid rgba(8,116,71,.18);
-  border-left: 4px solid rgb(8, 31, 59);
-  border-radius: 10px;
-  background: #fff;
-  color: #233746;
-}
-
-.contact-holiday-notice h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-}
-
-.contact-holiday-notice p {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 /* =========================================================
    INPUT
 ========================================================= */
@@ -35837,66 +35816,10 @@ p.what-if-main-text{
   margin-top: 1px;
   color: #e54b32;
 }
-/* ======================================
-   WINTER LANDSCAPE - FULL IMAGE DISPLAY
-====================================== */
-
-.hero-section {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.hero-winter-landscape {
-  display: block !important;
-  position: absolute !important;
-
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  top: auto !important;
-
-  width: 100% !important;
-  height: 300px !important;
-
-  z-index: 3 !important;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.hero-winter-landscape img {
-  width: 100% !important;
-  height: 100% !important;
-
-  object-fit: cover !important;
-  
-}
-
 /* Keep hero content visible */
 
 .hero-content,
 .hero-topbar {
   position: relative;
   z-index: 4;
-}
-
-/* MOBILE */
-
-@media (max-width: 767px) {
-  .hero-winter-landscape {
-    height: 130px !important;
-  }
-}
-@media screen and (max-width: 768px) {.WhoWeAre_graveyard__voKLL {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: clamp(160px, 18vw, 340px);
-    object-fit: fill !important;
-    object-position: top center;
-    display: block;
-    pointer-events: none;
-    z-index: 1;
-}
 }

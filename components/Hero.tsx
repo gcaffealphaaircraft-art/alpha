@@ -395,29 +395,6 @@ export default function Hero() {
         <div className="hero-overlay" />
 
         {/* ==========================================
-            HERO BOTTOM WINTER IMAGE
-        ========================================== */}
-
-        <div
-          className="hero-winter-landscape"
-          aria-hidden="true"
-        >
-
-          {/* <Image
-            src="/hero12.png"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            style={{
-              objectFit: "cover",
-              objectPosition: "center bottom",
-            }}
-          /> */}
-
-        </div>
-
-        {/* ==========================================
             TOP BAR
         ========================================== */}
 
